@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fórmula 1 Extreme - Paixão e Velocidade</title>
+    <!-- CSS Externo -->
+    <link rel="stylesheet" href="style.css">
+    <!-- CSS Incorporado -->
+    <style>
+        /* CSS Incorporado */
+        :root {
+            --vermelho-f1: #ff0000;
+            --azul-escuro: #1a237e;
+            --amarelo-f1: #ffeb3b;
+            --verde-f1: #4caf50;
+            --roxo-f1: #9c27b0;
+            --laranja-f1: #ff9800;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #333;
+        }
+        
+        /* Cabeçalho com cores marcantes */
+        header {
+            background: linear-gradient(90deg, var(--vermelho-f1), var(--laranja-f1));
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            color: #fff;
+        }
+        
+        /* Menu dinâmico com CSS puro */
+        .menu-container {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .menu-btn {
+            background-color: var(--azul-escuro);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .menu-btn:hover {
+            background-color: var(--roxo-f1);
+            transform: scale(1.05);
+        }
+        
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 200px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.3);
+            z-index: 1;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .dropdown-content a {
+            color: #333;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            border-bottom: 1px solid #eee;
+            transition: all 0.3s ease;
+        }
+        
+        .dropdown-content a:hover {
+            background-color: var(--vermelho-f1);
+            color: white;
+            padding-left: 25px;
+        }
+        
+        .menu-container:hover .dropdown-content {
+            display: block;
+        }
+        
+        /* Hero Section com cores vibrantes */
+        .hero {
+            background: linear-gradient(rgba(26, 35, 126, 0.8), rgba(156, 39, 176, 0.8)), 
+                        url('https://images.unsplash.com/photo-1580273916550-e323be2ae537?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+            margin-bottom: 40px;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+            color: var(--amarelo-f1);
+        }
+        
+        /* Seções com cores diferentes */
+        .section-red {
+            background-color: #ffebee;
+            border-left: 8px solid var(--vermelho-f1);
+        }
+        
+        .section-blue {
+            background-color: #e3f2fd;
+            border-left: 8px solid var(--azul-escuro);
+        }
+        
+        .section-yellow {
+            background-color: #fffde7;
+            border-left: 8px solid var(--amarelo-f1);
+        }
+        
+        .section-green {
+            background-color: #e8f5e9;
+            border-left: 8px solid var(--verde-f1);
+        }
+        
+        .section-purple {
+            background-color: #f3e5f5;
+            border-left: 8px solid var(--roxo-f1);
+        }
+        
+        .section-orange {
+            background-color: #fff3e0;
+            border-left: 8px solid var(--laranja-f1);
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid;
+        }
+        
+        .section-red .section-title {
+            color: var(--vermelho-f1);
+            border-bottom-color: var(--vermelho-f1);
+        }
+        
+        .section-blue .section-title {
+            color: var(--azul-escuro);
+            border-bottom-color: var(--azul-escuro);
+        }
+        
+        .section-yellow .section-title {
+            color: #f57f17;
+            border-bottom-color: #f57f17;
+        }
+        
+        /* Cards coloridos */
+        .card {
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card-red {
+            background-color: #ffcdd2;
+            border: 3px solid var(--vermelho-f1);
+        }
+        
+        .card-blue {
+            background-color: #bbdefb;
+            border: 3px solid var(--azul-escuro);
+        }
+        
+        .card-yellow {
+            background-color: #fff9c4;
+            border: 3px solid var(--amarelo-f1);
+        }
+        
+        .card-green {
+            background-color: #c8e6c9;
+            border: 3px solid var(--verde-f1);
+        }
+        
+        .card-purple {
+            background-color: #e1bee7;
+            border: 3px solid var(--roxo-f1);
+        }
+        
+        /* Botões coloridos */
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-red {
+            background-color: var(--vermelho-f1);
+            color: white;
+        }
+        
+        .btn-blue {
+            background-color: var(--azul-escuro);
+            color: white;
+        }
+        
+        .btn-yellow {
+            background-color: var(--amarelo-f1);
+            color: #333;
+        }
+        
+        .btn-green {
+            background-color: var(--verde-f1);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Recursos especiais com cores marcantes */
+        .important {
+            background-color: #fff3cd;
+            border: 3px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            color: #856404;
+        }
+        
+        .highlight {
+            background: linear-gradient(45deg, #d1ecf1, #bee5eb);
+            border: 3px solid #0dcaf0;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            color: #0c5460;
+        }
+        
+        .smaller {
+            font-size: 0.85em;
+            color: #6c757d;
+            background-color: #f8f9fa;
+            padding: 5px;
+            border-radius: 3px;
+        }
+        
+        .larger {
+            font-size: 1.3em;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff9999, #ff6666);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+        
+        .marked {
+            background-color: var(--amarelo-f1);
+            padding: 3px 8px;
+            border-radius: 4px;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        .deleted {
+            text-decoration: line-through;
+            color: #dc3545;
+            background-color: #ffe6e6;
+            padding: 2px 5px;
+        }
+        
+        .inserted {
+            background-color: #d4edda;
+            padding: 3px 8px;
+            border-radius: 4px;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero {
+                padding: 70px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- CSS Inline (aplicado diretamente nos elementos) -->
+    <header style="border-bottom: 5px solid #ff9800;">
+        <div class="container header-content" style="display: flex; justify-content: space-between; align-items: center;">
+            <div class="logo" style="text-shadow: 3px 3px 0 #ff9800, 6px 6px 0 rgba(0,0,0,0.2);">
+                F1<span style="color: #ffeb3b;">EXTREME</span>
+            </div>
+            
+            <!-- Menu dinâmico com CSS puro -->
+            <div class="menu-container">
+                <button class="menu-btn" style="background: linear-gradient(45deg, #9c27b0, #673ab7);">
+                    ☰ MENU F1
+                </button>
+                <div class="dropdown-content">
+                    <a href="#home" style="color: #9c27b0; font-weight: bold;">🏁 Início</a>
+                    <a href="#historia" style="color: #2196f3; font-weight: bold;">📜 História</a>
+                    <a href="#pilotos" style="color: #4caf50; font-weight: bold;">👤 Pilotos</a>
+                    <a href="#equipes" style="color: #ff9800; font-weight: bold;">🏎️ Equipes</a>
+                    <a href="#circuitos" style="color: #f44336; font-weight: bold;">📍 Circuitos</a>
+                    <a href="#midia" style="color: #9c27b0; font-weight: bold;">🎬 Mídia</a>
+                    <a href="#contato" style="color: #607d8b; font-weight: bold;">📞 Contato</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>FÓRMULA 1 EXTREME</h1>
+            <p style="font-size: 1.4rem; max-width: 800px; margin: 0 auto 30px;">
+                A emoção mais rápida do planeta! Descubra a velocidade, tecnologia e paixão do automobilismo mundial.
+            </p>
+            <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                <a href="#historia" class="btn btn-red" style="font-size: 1.1rem;">História da F1</a>
+                <a href="#pilotos" class="btn btn-blue" style="font-size: 1.1rem;">Melhores Pilotos</a>
+                <a href="#midia" class="btn btn-yellow" style="font-size: 1.1rem;">Galeria Multimídia</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="main-layout">
+            <!-- Conteúdo Principal -->
+            <main class="content">
+                <!-- Seção 1: História -->
+                <section id="historia" class="section-red" style="padding: 25px; margin-bottom: 30px; border-radius: 10px;">
+                    <h2 class="section-title">📜 História da Fórmula 1</h2>
+                    <p>A <span class="larger">Fórmula 1</span> é a categoria mais importante do automobilismo mundial. A primeira corrida ocorreu em <span class="marked">1950</span>, no circuito de Silverstone, Reino Unido.</p>
+                    
+                    <div class="important">
+                        <p><strong>❗ IMPORTANTE:</strong> A F1 já passou por várias mudanças de regulamento, mas sempre manteve seu espírito de competição e inovação tecnológica.</p>
+                    </div>
+                    
+                    <div class="highlight">
+                        <p><strong>⭐ DESTAQUE:</strong> O maior campeão da história é Lewis Hamilton, com <span class="marked">7 títulos mundiais</span>, empatado com Michael Schumacher.</p>
+                    </div>
+                    
+                    <p>Alguns <span class="deleted">circuitos históricos</span> já não fazem mais parte do calendário, mas foram substituídos por <span class="inserted">circuitos modernos e mais seguros</span>.</p>
+                    
+                    <p class="smaller">* A Fórmula 1 é considerada o ápice da tecnologia automotiva, com orçamentos que ultrapassam centenas de milhões de dólares por temporada.</p>
+                </section>
+                
+                <!-- Seção 2: Pilotos -->
+                <section id="pilotos" class="section-blue" style="padding: 25px; margin-bottom: 30px; border-radius: 10px;">
+                    <h2 class="section-title">👤 Pilotos em Destaque 2023</h2>
+                    
+                    <div class="card card-red">
+                        <h3 style="color: #d32f2f;">🏆 Max Verstappen</h3>
+                        <p>Atual tricampeão mundial, dominou as temporadas recentes com a Red Bull Racing. <span class="marked">Recordista de vitórias em uma temporada</span>.</p>
+                    </div>
+                    
+                    <div class="card card-yellow">
+                        <h3 style="color: #f57c00;">🥈 Lewis Hamilton</h3>
+                        <p>Lendário piloto com 7 títulos mundiais. <span class="deleted">Detentor do recorde de pole positions</span>, agora dividindo com Max Verstappen.</p>
+                    </div>
+                    
+                    <div class="card card-green">
+                        <h3 style="color: #388e3c;">🥉 Fernando Alonso</h3>
+                        <p>Experiente piloto espanhol, bicampeão mundial, mostra que a idade não é limite para o talento. <span class="inserted">Retornou ao pódio após anos de espera</span>.</p>
+                    </div>
+                </section>
+                
+                <!-- Seção 3: Equipes -->
+                <section id="equipes" class="section-yellow" style="padding: 25px; margin-bottom: 30px; border-radius: 10px;">
+                    <h2 class="section-title">🏎️ Equipes de F1 2023</h2>
+                    
+                    <table class="styled-table">
+                        <thead>
+                            <tr>
+                                <th>Posição</th>
+                                <th>Equipe</th>
+                                <th>Motor</th>
+                                <th>Pontos</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="background-color: #fff8e1;">
+                                <td>1</td>
+                                <td><strong>Red Bull Racing</strong></td>
+                                <td>Honda RBPT</td>
+                                <td>860</td>
+                            </tr>
+                            <tr style="background-color: #f3e5f5;">
+                                <td>2</td>
+                                <td><strong>Mercedes</strong></td>
+                                <td>Mercedes</td>
+                                <td>409</td>
+                            </tr>
+                            <tr style="background-color: #e8f5e9;">
+                                <td>3</td>
+                                <td><strong>Ferrari</strong></td>
+                                <td>Ferrari</td>
+                                <td>406</td>
+                            </tr>
+                            <tr style="background-color: #e3f2fd;">
+                                <td>4</td>
+                                <td><strong>McLaren</strong></td>
+                                <td>Mercedes</td>
+                                <td>302</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                
+                <!-- Seção 4: Circuitos -->
+                <section id="circuitos" class="section-green" style="padding: 25px; margin-bottom: 30px; border-radius: 10px;">
+                    <h2 class="section-title">📍 Circuitos Icônicos</h2>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+                        <div class="card card-purple">
+                            <h4 style="color: #7b1fa2;">🏁 Monza - Itália</h4>
+                            <p>O "Templo da Velocidade", conhecido pelas retas longas e alta velocidade média.</p>
+                        </div>
+                        
+                        <div class="card card-blue">
+                            <h4 style="color: #1976d2;">🌀 Mônaco</h4>
+                            <p>Circuito urbano mais desafiador, onde a pole position é crucial para a vitória.</p>
+                        </div>
+                        
+                        <div class="card card-red">
+                            <h4 style="color: #d32f2f;">🥇 Interlagos - Brasil</h4>
+                            <p>Famoso por corridas emocionantes e condições climáticas imprevisíveis.</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Seção 5: Mídia -->
+                <section id="midia" class="section-purple" style="padding: 25px; margin-bottom: 30px; border-radius: 10px;">
+                    <h2 class="section-title">🎬 Galeria Multimídia</h2>
+                    
+                    <div class="media-gallery">
+                        <div class="media-item">
+                            <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Carro de F1 em alta velocidade">
+                        </div>
+                        
+                        <div class="media-item">
+                            <video controls style="width: 100%; height: 180px; background-color: #000;">
+                                <source src="https://assets.mixkit.co/videos/preview/mixkit-formula-1-race-start-43775-large.mp4" type="video/mp4">
+                                Seu navegador não suporta o elemento de vídeo.
+                            </video>
+                        </div>
+                        
+                        <div class="media-item">
+                            <img src="https://images.unsplash.com/photo-1595344154996-5d2d6b4a6c3a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Piloto de F1 no pódio">
+                        </div>
+                    </div>
+                    
+                    <!-- Áudio com CSS Inline -->
+                    <div style="margin-top: 30px; background: linear-gradient(45deg, #ff9800, #ff5722); padding: 20px; border-radius: 10px;">
+                        <h3 style="color: white; margin-bottom: 15px;">🔊 Sons da F1</h3>
+                        <audio controls style="width: 100%;">
+                            <source src="https://assets.mixkit.co/sfx/preview/mixkit-race-start-countdown-919.mp3" type="audio/mp3">
+                            Seu navegador não suporta o elemento de áudio.
+                        </audio>
+                        <p style="color: white; margin-top: 10px; font-size: 0.9rem;">Contagem regressiva para a largada - experimente a emoção!</p>
+                    </div>
+                </section>
+            </main>
+            
+            <!-- Aside com curiosidades -->
+            <aside>
+                <h2 style="color: #d35400; text-align: center; margin-bottom: 25px; border-bottom: 3px solid #e74c3c; padding-bottom: 10px;">🤔 CURIOSIDADES F1</h2>
+                
+                <div class="curiosidade" style="background-color: #ffcccc;">
+                    <h3 style="color: #c0392b;">🔥 Temperatura dos Freios</h3>
+                    <p>Os freios de um carro de F1 podem atingir incríveis 1.000°C durante uma corrida!</p>
+                </div>
+                
+                <div class="curiosidade" style="background-color: #ccffcc;">
+                    <h3 style="color: #27ae60;">⏱️ Pit Stop Mais Rápido</h3>
+                    <p>O pit stop mais rápido da história foi de apenas 1.82 segundos, realizado pela Red Bull em 2019.</p>
+                </div>
+                
+                <div class="curiosidade" style="background-color: #ccccff;">
+                    <h3 style="color: #2980b9;">💨 Velocidade Máxima</h3>
+                    <p>Um carro de F1 pode atingir mais de 370 km/h em circuitos como Monza e Baku.</p>
+                </div>
+                
+                <div class="curiosidade" style="background-color: #ffffcc;">
+                    <h3 style="color: #f39c12;">🔄 Força G</h3>
+                    <p>Os pilotos sofrem forças de até 6G nas frenagens e curvas, equivalente a 6 vezes seu peso.</p>
+                </div>
+                
+                <div class="curiosidade" style="background-color: #ffccff;">
+                    <h3 style="color: #8e44ad;">⛽ Consumo de Combustível</h3>
+                    <p>Um carro de F1 consome cerca de 75 litros de combustível por 100 km - muito mais que um carro comum.</p>
+                </div>
+                
+                <div class="curiosidade" style="background-color: #ffebcc;">
+                    <h3 style="color: #d35400;">💼 Custo do Capacetes</h3>
+                    <p>Os capacetes dos pilotos podem custar até €15.000 cada, sendo personalizados e extremamente leves.</p>
+                </div>
+                
+                <!-- Imagem no aside com CSS Inline -->
+                <div style="margin-top: 30px; text-align: center;">
+                    <img src="https://images.unsplash.com/photo-1568216651109-db0d0078e3c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         alt="Pit stop rápido" 
+                         style="width: 100%; border-radius: 10px; border: 5px solid #e74c3c;">
+                    <p style="margin-top: 10px; font-style: italic; color: #7f8c8d;">Pit stop em ação - cada segundo conta!</p>
+                </div>
+            </aside>
+        </div>
+    </div>
+    
+    <!-- Rodapé -->
+    <footer class="footer" id="contato">
+        <div class="container footer-content">
+            <h2 style="color: #ffeb3b; margin-bottom: 20px;">FÓRMULA 1 EXTREME</h2>
+            <p style="max-width: 600px; margin: 0 auto 20px;">O portal definitivo para os fãs da categoria mais emocionante do automobilismo mundial.</p>
+            
+            <div class="social-links">
+                <a href="#" style="color: #4267B2;">Facebook</a>
+                <a href="#" style="color: #E1306C;">Instagram</a>
+                <a href="#" style="color: #1DA1F2;">Twitter</a>
+                <a href="#" style="color: #FF0000;">YouTube</a>
+            </div>
+            
+            <!-- CSS Inline no rodapé -->
+            <div style="margin-top: 30px; padding: 15px; background-color: rgba(0,0,0,0.3); border-radius: 8px;">
+                <p style="margin-bottom: 10px; color: #ffeb3b;">📞 Entre em contato:</p>
+                <p style="color: #ecf0f1;">Email: contato@f1extreme.com | Tel: (11) 99999-8888</p>
+            </div>
+            
+            <p class="copyright">© 2023 Fórmula 1 Extreme. Todos os direitos reservados. | Este site não tem afiliação oficial com a Fórmula 1.</p>
+        </div>
+    </footer>
+</body>
+</html>
