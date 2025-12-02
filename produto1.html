@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos - Fórmula 1 Extreme</title>
+    <style>
+        /* Reset e configurações gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        /* Container principal */
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Cabeçalho com cores vibrantes */
+        header {
+            background: linear-gradient(90deg, #ff0000, #ff6b00);
+            padding: 20px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            position: relative;
+            border-bottom: 5px solid #ffeb3b;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 3px 3px 0 #ff9800, 6px 6px 0 rgba(0,0,0,0.3);
+        }
+        
+        .logo span {
+            color: #ffeb3b;
+        }
+        
+        /* Botão de voltar */
+        .back-btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #9c27b0, #673ab7);
+            color: white;
+            padding: 14px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            border: 2px solid white;
+        }
+        
+        .back-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(45deg, #673ab7, #9c27b0);
+        }
+        
+        .back-btn i {
+            margin-right: 10px;
+        }
+        
+        /* Hero da página Produtos */
+        .products-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+                        url('https://images.unsplash.com/photo-1580273916550-e323be2ae537?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+            margin: 40px 0;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(255, 0, 0, 0.2);
+            border: 5px solid #ff0000;
+        }
+        
+        .products-hero h1 {
+            font-size: 4rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 25px;
+            text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.8);
+            color: #ffeb3b;
+            background: linear-gradient(to right, #ff0000, #ff9800);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .products-hero p {
+            font-size: 1.5rem;
+            max-width: 900px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+            color: #ffffff;
+        }
+        
+        /* Filtros de produtos */
+        .product-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 40px 0;
+            padding: 25px;
+            background: linear-gradient(45deg, #1a1a2e, #16213e);
+            border-radius: 15px;
+            border: 3px solid #ff0000;
+        }
+        
+        .filter-btn {
+            padding: 12px 25px;
+            background: linear-gradient(45deg, #333, #555);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .filter-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+        }
+        
+        .filter-btn.active {
+            background: linear-gradient(45deg, #ff0000, #ff6b00);
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+        }
+        
+        /* Grid de produtos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 35px;
+            margin: 50px 0;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            border: 3px solid transparent;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(255, 0, 0, 0.3);
+            border-color: #ff0000;
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 8px 15px;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+            z-index: 2;
+        }
+        
+        .badge-new {
+            background: linear-gradient(45deg, #4caf50, #2e7d32);
+        }
+        
+        .badge-sale {
+            background: linear-gradient(45deg, #ff0000, #ff6b00);
+        }
+        
+        .badge-popular {
+            background: linear-gradient(45deg, #2196f3, #0d47a1);
+        }
+        
+        .badge-limited {
+            background: linear-gradient(45deg, #9c27b0, #6a1b9a);
+        }
+        
+        .product-img {
+            height: 250px;
+            overflow: hidden;
+            background-color: #f5f5f5;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .product-card:hover .product-img img {
+            transform: scale(1.1);
+        }
+        
+        .product-content {
+            padding: 25px;
+        }
+        
+        .product-category {
+            font-size: 0.9rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            background-color: #f0f0f0;
+        }
+        
+        .category-simulator {
+            background-color: #ffebee;
+            color: #d32f2f;
+        }
+        
+        .category-merchandise {
+            background-color: #e3f2fd;
+            color: #1976d2;
+        }
+        
+        .category-experience {
+            background-color: #fff8e1;
+            color: #ff8f00;
+        }
+        
+        .category-collectible {
+            background-color: #f3e5f5;
+            color: #7b1fa2;
+        }
+        
+        .category-accessory {
+            background-color: #e8f5e9;
+            color: #388e3c;
+        }
+        
+        .product-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #222;
+            min-height: 70px;
+        }
+        
+        .product-description {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            min-height: 100px;
+        }
+        
+        .product-price {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-top: 15px;
+            border-top: 2px dashed #eee;
+        }
+        
+        .current-price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff0000;
+        }
+        
+        .original-price {
+            font-size: 1.2rem;
+            color: #999;
+            text-decoration: line-through;
+        }
+        
+        .product-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .stars {
+            color: #ffc107;
+            font-size: 1.2rem;
+            margin-right: 10px;
+        }
+        
+        .rating-count {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-buy {
+            flex: 2;
+            padding: 14px;
+            background: linear-gradient(45deg, #ff0000, #ff6b00);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-buy:hover {
+            background: linear-gradient(45deg, #e60000, #ff5500);
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.4);
+        }
+        
+        .btn-details {
+            flex: 1;
+            padding: 14px;
+            background: linear-gradient(45deg, #333, #555);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-details:hover {
+            background: linear-gradient(45deg, #444, #666);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Destaques */
+        .featured-products {
+            margin: 60px 0;
+            padding: 40px;
+            background: linear-gradient(45deg, #1a1a2e, #0f3460);
+            border-radius: 20px;
+            border: 5px solid #ffeb3b;
+        }
+        
+        .section-title {
+            font-size: 2.8rem;
+            color: #ffeb3b;
+            margin-bottom: 40px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5);
+        }
+        
+        .section-subtitle {
+            font-size: 1.8rem;
+            color: #ff9800;
+            margin: 40px 0 25px;
+            padding-left: 15px;
+            border-left: 5px solid #ff0000;
+        }
+        
+        /* Produtos em promoção */
+        .promo-banner {
+            background: linear-gradient(45deg, #ff0000, #ff6b00, #ffeb3b);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 50px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .promo-banner::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        .promo-text {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .promo-text h3 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Carrinho de compras flutuante */
+        .cart-summary {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(45deg, #1a237e, #283593);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            border: 3px solid #ffeb3b;
+            min-width: 300px;
+            transition: all 0.3s ease;
+        }
+        
+        .cart-summary:hover {
+            transform: scale(1.05);
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .cart-header h3 {
+            color: #ffeb3b;
+        }
+        
+        .cart-count {
+            background-color: #ff0000;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        .cart-total {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #4caf50;
+            margin-top: 10px;
+        }
+        
+        /* Rodapé */
+        footer {
+            background: linear-gradient(45deg, #000000, #222222);
+            color: white;
+            padding: 60px 0 30px;
+            text-align: center;
+            margin-top: 80px;
+            border-top: 5px solid #ff0000;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 25px;
+            margin: 25px 0;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .social-links a:hover {
+            color: #ff0000;
+            transform: translateY(-5px);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .copyright {
+            margin-top: 30px;
+            color: #aaa;
+            font-size: 0.9rem;
+            max-width: 800px;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 25px;
+            }
+            
+            .products-hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .products-hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 25px;
+            }
+            
+            .cart-summary {
+                position: static;
+                margin-top: 40px;
+                width: 100%;
+            }
+        }
+        
+        /* Estilos extras */
+        .discount-tag {
+            background: linear-gradient(45deg, #ff0000, #ff6b00);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-left: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .product-features {
+            list-style-type: none;
+            margin: 15px 0;
+        }
+        
+        .product-features li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+            color: #666;
+            display: flex;
+            align-items: center;
+        }
+        
+        .product-features li i {
+            color: #4caf50;
+            margin-right: 10px;
+        }
+        
+        .stock-status {
+            font-size: 0.9rem;
+            padding: 5px 12px;
+            border-radius: 15px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        
+        .in-stock {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .low-stock {
+            background-color: #fff8e1;
+            color: #ff8f00;
+        }
+        
+        .out-stock {
+            background-color: #ffebee;
+            color: #c62828;
+        }
+    </style>
+    
+    <!-- Ícones (Font Awesome via CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">F1<span>EXTREME</span></div>
+            <!-- Botão para voltar à página inicial -->
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Voltar à Página Inicial
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section da página Produtos -->
+    <section class="products-hero">
+        <div class="container">
+            <h1>PRODUTOS OFICIAIS F1</h1>
+            <p>Descubra nossa coleção exclusiva de produtos, simuladores e experiências relacionadas ao mundo da Fórmula 1. Tudo com qualidade premium e entrega garantida!</p>
+            <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 40px;">
+                <a href="#simuladores" class="back-btn" style="background: linear-gradient(45deg, #ff0000, #ff6b00);">
+                    <i class="fas fa-gamepad"></i> Simuladores
+                </a>
+                <a href="#merchandising" class="back-btn" style="background: linear-gradient(45deg, #2196f3, #0d47a1);">
+                    <i class="fas fa-tshirt"></i> Merchandising
+                </a>
+                <a href="#experiencias" class="back-btn" style="background: linear-gradient(45deg, #4caf50, #2e7d32);">
+                    <i class="fas fa-ticket-alt"></i> Experiências
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- Filtros de produtos -->
+        <div class="product-filters">
+            <button class="filter-btn active" data-filter="all">Todos os Produtos</button>
+            <button class="filter-btn" data-filter="simulator">Simuladores</button>
+            <button class="filter-btn" data-filter="merchandise">Merchandising</button>
+            <button class="filter-btn" data-filter="experience">Experiências</button>
+            <button class="filter-btn" data-filter="collectible">Colecionáveis</button>
+            <button class="filter-btn" data-filter="accessory">Acessórios</button>
+            <button class="filter-btn" data-filter="sale">Promoções</button>
+        </div>
+
+        <!-- Banner de promoção -->
+        <div class="promo-banner">
+            <div class="promo-text">
+                <h3>BLACK F1 WEEK!</h3>
+                <p style="font-size: 1.3rem; margin-bottom: 15px;">Até 50% OFF em produtos selecionados + FRETE GRÁTIS para todo o Brasil</p>
+                <p style="font-size: 1.1rem;">Promoção válida até 30/11/2023 ou enquanto durarem os estoques</p>
+            </div>
+        </div>
+
+        <!-- Seção: Simuladores -->
+        <h2 class="section-title" id="simuladores">🎮 SIMULADORES PROFISSIONAIS</h2>
+        
+        <div class="products-grid">
+            <!-- Produto 1 -->
+            <div class="product-card" data-category="simulator">
+                <div class="product-badge badge-new">NOVO</div>
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1593941707882-a5bba5338fe2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Simulador F1 Pro">
+                </div>
+                <div class="product-content">
+                    <span class="product-category category-simulator">Simulador</span>
+                    <h3 class="product-title">Simulador F1 Pro V2 - Edição Limitada</h3>
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="rating-count">(128 avaliações)</span>
+                    </div>
+                    <p class="product-description">Simulador profissional com volante de força realimentada, pedais de metal e cockpit em fibra de carbono. Compatível com PC, PS5 e Xbox Series X.</p>
+                    
+                    <ul class="product-features">
+                        <li><i class="fas fa-check"></i> Tela tripla 27" 144Hz incluída</li>
+                        <li><i class="fas fa-check"></i> Banco com ajuste ergonômico</li>
+                        <li><i class="fas fa-check"></i> Compatível com todos os jogos de corrida</li>
+                    </ul>
+                    
+                    <div class="stock-status in-stock">✔ Em estoque</div>
+                    
+                    <div class="product-price">
+                        <div>
+                            <span class="current-price">R$ 12.499,00</span>
+                            <span class="original-price">R$ 14.999,00</span>
+                            <span class="discount-tag">-17%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="product-actions">
+                        <button class="btn-buy"><i class="fas fa-shopping-cart"></i> Comprar Agora</button>
+                        <button class="btn-details">Detalhes</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Produto 2 -->
+            <div class="product-card" data-category="simulator">
+                <div class="product-badge badge-sale">PROMOÇÃO</div>
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Simulador F1 Home">
+                </div>
+                <div class="product-content">
+                    <span class="product-category category-simulator">Simulador</span>
+                    <h3 class="product-title">Simulador F1 Home Edition</h3>
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <span class="rating-count">(94 avaliações)</span>
+                    </div>
+                    <p class="product-description">Versão compacta para entusiastas, com volante de 900°, pedais ajustáveis e estrutura em aço. Perfeito para quem está começando no simulador.</p>
+                    
+                    <ul class="product-features">
+                        <li><i class="fas fa-check"></i> Volante com paddle shifters</li>
+                        <li><i class="fas fa-check"></i> Pedais com resistência ajustável</li>
+                        <li><i class="fas fa-check"></i> Estrutura dobrável para economizar espaço</li>
+                    </ul>
+                    
+                    <div class="stock-status low-stock">⚠ Últimas unidades</div>
+                    
+                    <div class="product-price">
+                        <div>
+                            <span class="current-price">R$ 3.299,00</span>
+                            <span class="original-price">R$ 4.199,00</span>
+                            <span class="discount-tag">-21%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="product-actions">
+                        <button class="btn-buy"><i class="fas fa-shopping-cart"></i> Comprar Agora</button>
+                        <button class="btn-details">Detalhes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção: Merchandising -->
+        <h2 class="section-title" id="merchandising">👕 MERCHANDISING OFICIAL</h2>
+        
+        <div class="products-grid">
+            <!-- Produto 3 -->
+            <div class="product-card" data-category="merchandise">
+                <div class="product-badge badge-popular">POPULAR</div>
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Camiseta Red Bull Racing">
+                </div>
+                <div class="product-content">
+                    <span class="product-category category-merchandise">Merchandising</span>
+                    <h3 class="product-title">Camiseta Oficial Red Bull Racing 2023</h3>
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="rating-count">(312 avaliações)</span>
+                    </div>
+                    <p class="product-description">Camiseta 100% algodão com estampa oficial da equipe Red Bull Racing. Disponível em todos os tamanhos (P ao GG).</p>
+                    
+                    <ul class="product-features">
+                        <li><i class="fas fa-check"></i> Tecido respiravel e antiodor</li>
+                        <li><i class="fas fa-check"></i> Estampa resistente a lavagens</li>
+                        <li><i class="fas fa-check"></i> Costura reforçada</li>
+                    </ul>
+                    
+                    <div class="stock-status in-stock">✔ Em estoque</div>
+                    
+                    <div class="product-price">
+                        <div>
+                            <span class="current-price">R$ 149,90</span>
+                            <span class="original-price">R$ 199,90</span>
+                            <span class="discount-tag">-25%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="product-actions">
+                        <button class="btn-buy"><i class="fas fa-shopping-cart"></i> Comprar Agora</button>
+                        <button class="btn-details">Detalhes</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Produto 4 -->
+            <div class="product-card" data-category="merchandise">
+                <div class="product-badge badge-new">NOVO</div>
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Boné Ferrari">
+                </div>
+                <div class="product-content">
+                    <span class="product-category category-merchandise">Merchandising</span>
+                    <h3 class="product-title">Boné Oficial Ferrari - Edição Especial</h3>
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <span class="rating-count">(87 avaliações)</span>
+                    </div>
+                    <p class="product-description">Boné ajustável com logo bordado da Ferrari. Tecido de alta qualidade com proteção UV. Disponível em vermelho e preto.</p>
+                    
+                    <ul class="product-features">
+                        <li><i class="fas fa-check"></i> Ajuste traseiro por fivela</li>
+                        <li><i class="fas fa-check"></i> Tecido resistente a respingos</li>
+                        <li><i class="fas fa-check"></i> Lavável na máquina</li>
+                    </ul>
+                    
+                    <div class="stock-status in-stock">✔ Em estoque</div>
+                    
+                    <div class="product-price">
+                        <div>
+                            <span class="current-price">R$ 129,90</span>
+                        </div>
+                    </div>
+                    
+                    <div class="product-actions">
+                        <button class="btn-buy"><i class="fas fa-shopping-cart"></i> Comprar Agora</button>
+                        <button class="btn-details">Detalhes</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Produto 5 -->
+            <div class="product-card" data-category="merchandise">
+                <div class="product-badge badge-sale">PROMOÇÃO</div>
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1586972352166-2f06d0e4a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Jaqueta Mercedes-AMG">
+                </div>
+                <div class="product-content">
+                    <span class="product-category category-merchandise">Merchandising</span>
+                    <h3 class="product-title">Jaqueta Oficial Mercedes-AMG Petronas</h3>
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="rating-count">(156 avaliações)</span>
+                    </div>
+                    <p class="product-description">Jaqueta corta-vento com tecnologia Dry-Fit. Ideal para dias frios ou chuvosos. Bolsos com zíper e capuz removível.</p>
+                    
+                    <ul class="product-features">
+                        <li><i class="fas fa-check"></i> Impermeável e respirável</li>
+                        <li><i class="fas fa-check"></i> Capuz embutido removível</li>
+                        <li><i class="fas fa-check"></i> Bolso interno para celular</li>
+                    </ul>
+                    
+                    <div class="stock-status in-stock">✔ Em estoque</div>
+                    
+                    <div class="product-price">
+                        <div>
+                            <span class="current-price">R$ 299,90</span>
+                            <span class="original-price">R$ 399,90</span>
+                            <span class="discount-tag">-25%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="product-actions">
+                        <button class="btn-buy"><i class="fas fa-shopping-cart"></i> Comprar Agora</button>
+                        <button class="btn-details">Detalhes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção: Experiências -->
+        <h2 class="section-title" id="experiencias">🎟️ EXPERIÊNCIAS ÚNICAS</h2>
+        
+        <div class="products-grid">
+            <!-- Produto 6 -->
+            <div class="product-card" data-category="experience">
+                <div class="product-badge badge-limited">LIMITADO</div>
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Experiência Paddock Club">
+                </div>
+                <div class="product-content">
+                    <span class="product-category category-experience">Experiência</span>
+                    <h3 class="product-title">Experiência Paddock Club - GP Brasil 2024</h3>
+                    <div class="product-rating">
+                        <div class="stars">o
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="rating-count">(42 avaliações)</span>
+                    </div>
+                    <p class="product-description">Acesso VIP ao Paddock Club no GP do Brasil 2024. Inclui: paddock, paddock club, almoço gourmet, encontro com pil
